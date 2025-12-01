@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WORLD CUP 2025 - Cricket Tournament</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        
+        .section h2 {
+            color: #1e3c72;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+        
+        .teams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .team-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+        }
+        
+        .team-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        .schedule-table th,
+        .schedule-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .schedule-table th {
+            background: #1e3c72;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .schedule-table tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-card p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .trophy {
+            font-size: 4rem;
+            margin: 1rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="trophy">🏆</div>
+        <h1>WORLD CUP 2025</h1>
+        <p>The Ultimate Cricket Championship</p>
+    </header>
+    
+    <div class="container">
+        <div class="section">
+            <h2>🏏 Tournament Overview</h2>
+            <p style="font-size: 1.1rem; line-height: 1.8;">
+                Welcome to the WORLD CUP 2025! The most prestigious cricket tournament bringing together the best teams 
+                from around the globe. Experience thrilling matches, exceptional performances, and unforgettable moments 
+                as nations compete for cricket's ultimate glory.
+            </p>
+        </div>
+        
+        <div class="section">
+            <h2>📊 Tournament Stats</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>12</h3>
+                    <p>Participating Teams</p>
+                </div>
+                <div class="stat-card">
+                    <h3>48</h3>
+                    <p>Total Matches</p>
+                </div>
+                <div class="stat-card">
+                    <h3>10</h3>
+                    <p>Venues</p>
+                </div>
+                <div class="stat-card">
+                    <h3>45</h3>
+                    <p>Days of Cricket</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>🌍 Participating Teams</h2>
+            <div class="teams-grid">
+                <div class="team-card">
+                    <h3>🇮🇳 India</h3>
+                    <p>Defending Champions</p>
+                </div>
+                <div class="team-card">
+                    <h3>🇦🇺 Australia</h3>
+                    <p>5-time Champions</p>
+                </div>
+                <div class="team-card">
+                    <h3>🇬🇧 England</h3>
+                    <p>2019 Champions</p>
+                </div>
+                <div class="team-card">
+                    <h3>🇵🇰 Pakistan</h3>
+                    <p>1992 Champions</p>
+                </div>
+                <div class="team-card">
+                    <h3>🇳🇿 New Zealand</h3>
+                    <p>Runners-up 2019</p>
+                </div>
+                <div class="team-card">
+                    <h3>🇿🇦 South Africa</h3>
+                    <p>Proteas</p>
+                </div>
+                <div class="team-card">
+                    <h3>🇱🇰 Sri Lanka</h3>
+                    <p>1996 Champions</p>
+                </div>
+                <div class="team-card">
+                    <h3>🇧🇩 Bangladesh</h3>
+                    <p>Tigers</p>
+                </div>
+                <div class="team-card">
+                    <h3>🇦🇫 Afghanistan</h3>
+                    <p>Rising Stars</p>
+                </div>
+                <div class="team-card">
+                    <h3>🇮🇪 Ireland</h3>
+                    <p>Dark Horses</p>
+                </div>
+                <div class="team-card">
+                    <h3>🇿🇼 Zimbabwe</h3>
+                    <p>Chevrons</p>
+                </div>
+                <div class="team-card">
+                    <h3>🇳🇱 Netherlands</h3>
+                    <p>Orange Army</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>📅 Match Schedule</h2>
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Match</th>
+                        <th>Venue</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Feb 15, 2025</td>
+                        <td>India vs Australia</td>
+                        <td>Mumbai Stadium</td>
+                        <td>2:00 PM IST</td>
+                    </tr>
+                    <tr>
+                        <td>Feb 16, 2025</td>
+                        <td>England vs Pakistan</td>
+                        <td>Delhi Stadium</td>
+                        <td>2:00 PM IST</td>
+                    </tr>
+                    <tr>
+                        <td>Feb 17, 2025</td>
+                        <td>New Zealand vs South Africa</td>
+                        <td>Bangalore Stadium</td>
+                        <td>2:00 PM IST</td>
+                    </tr>
+                    <tr>
+                        <td>Feb 18, 2025</td>
+                        <td>Sri Lanka vs Bangladesh</td>
+                        <td>Chennai Stadium</td>
+                        <td>2:00 PM IST</td>
+                    </tr>
+                    <tr>
+                        <td>Feb 19, 2025</td>
+                        <td>Afghanistan vs Ireland</td>
+                        <td>Kolkata Stadium</td>
+                        <td>2:00 PM IST</td>
+                    </tr>
+                    <tr>
+                        <td>Feb 20, 2025</td>
+                        <td>Zimbabwe vs Netherlands</td>
+                        <td>Hyderabad Stadium</td>
+                        <td>2:00 PM IST</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="section">
+            <h2>🎯 Tournament Format</h2>
+            <ul style="font-size: 1.1rem; line-height: 2; list-style-position: inside;">
+                <li><strong>Group Stage:</strong> 12 teams divided into 2 groups of 6</li>
+                <li><strong>Super 8:</strong> Top 4 from each group advance</li>
+                <li><strong>Semi-Finals:</strong> Top 4 teams compete</li>
+                <li><strong>Final:</strong> Winner takes all!</li>
+                <li><strong>Format:</strong> 50 overs per side (ODI)</li>
+            </ul>
+        </div>
+    </div>
+    
+    <footer>
+        <h3>WORLD CUP 2025</h3>
+        <p>© 2025 Cricket World Cup. All rights reserved.</p>
+        <p style="margin-top: 1rem;">🏏 May the best team win! 🏆</p>
+    </footer>
+</body>
+</html>
