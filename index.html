@@ -12,15 +12,27 @@
         }
         
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+            background: url('https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=1920') center/cover fixed;
+            color: #333;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            z-index: -1;
         }
         
         nav {
-            background: #1e3c72;
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
             padding: 1rem 0;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
             position: sticky;
             top: 0;
             z-index: 1000;
@@ -43,44 +55,49 @@
         nav a {
             color: white;
             text-decoration: none;
-            font-weight: 600;
-            padding: 0.5rem 1rem;
-            border-radius: 5px;
+            font-weight: 700;
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
             transition: all 0.3s;
+            border: 2px solid transparent;
         }
         
         nav a:hover, nav a.active {
-            background: #667eea;
+            background: white;
+            color: #1b5e20;
+            border: 2px solid #1b5e20;
             transform: translateY(-2px);
         }
         
         header {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            background: linear-gradient(135deg, rgba(27, 94, 32, 0.95) 0%, rgba(46, 125, 50, 0.95) 100%);
             color: white;
             padding: 3rem 0;
             text-align: center;
+            margin-bottom: 2rem;
         }
         
         .trophy {
             font-size: 5rem;
             margin-bottom: 1rem;
-            animation: bounce 2s infinite;
+            animation: rotate 3s infinite;
         }
         
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
+        @keyframes rotate {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
         }
         
         header h1 {
-            font-size: 3.5rem;
+            font-size: 4rem;
             margin-bottom: 0.5rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
         }
         
         header p {
-            font-size: 1.3rem;
-            opacity: 0.9;
+            font-size: 1.5rem;
+            opacity: 0.95;
         }
         
         .container {
@@ -89,89 +106,180 @@
             padding: 2rem;
         }
         
-        .hero-section {
+        .audio-controls {
             background: white;
+            border: 3px solid #1b5e20;
             border-radius: 15px;
-            padding: 3rem;
-            margin: 2rem 0;
-            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-        
-        .hero-section h2 {
-            color: #1e3c72;
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-        }
-        
-        .hero-section p {
-            font-size: 1.2rem;
-            line-height: 1.8;
-            color: #555;
+            padding: 1.5rem;
             margin-bottom: 2rem;
-        }
-        
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin: 2rem 0;
-        }
-        
-        .stat-card {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            color: white;
-            padding: 2rem;
-            border-radius: 10px;
             text-align: center;
-            transition: transform 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
         }
         
-        .stat-card:hover {
+        .audio-controls h3 {
+            color: #1b5e20;
+            margin-bottom: 1rem;
+        }
+        
+        .audio-controls button {
+            background: #1b5e20;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin: 0.5rem;
+            transition: all 0.3s;
+        }
+        
+        .audio-controls button:hover {
+            background: #2e7d32;
             transform: scale(1.05);
         }
         
-        .stat-card h3 {
-            font-size: 3rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        .stat-card p {
-            font-size: 1.1rem;
-        }
-        
-        .highlights {
+        .slideshow-section {
             background: white;
+            border: 3px solid #1b5e20;
             border-radius: 15px;
             padding: 2rem;
             margin: 2rem 0;
             box-shadow: 0 8px 16px rgba(0,0,0,0.1);
         }
         
-        .highlights h2 {
-            color: #1e3c72;
+        .slideshow-section h2 {
+            color: #1b5e20;
             font-size: 2rem;
             margin-bottom: 1.5rem;
-            border-bottom: 3px solid #667eea;
+            text-align: center;
+            border-bottom: 3px solid #2e7d32;
             padding-bottom: 0.5rem;
         }
         
-        .highlights ul {
-            list-style: none;
-            padding: 0;
+        .slideshow {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #f5f5f5;
         }
         
-        .highlights li {
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .slide img {
+            max-width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+        
+        .slide-caption {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1b5e20;
+            text-align: center;
+        }
+        
+        .flags-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .flag-card {
+            background: white;
+            border: 3px solid #1b5e20;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .flag-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(27, 94, 32, 0.3);
+        }
+        
+        .flag-icon {
+            font-size: 4rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .flag-name {
+            color: #1b5e20;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .video-section {
+            background: white;
+            border: 3px solid #1b5e20;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .video-card {
+            background: #f5f5f5;
+            border: 2px solid #2e7d32;
+            border-radius: 10px;
             padding: 1rem;
-            margin: 0.5rem 0;
-            background: #f8f9fa;
-            border-left: 4px solid #667eea;
-            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .video-placeholder {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .video-title {
+            color: #1b5e20;
+            font-weight: 700;
             font-size: 1.1rem;
         }
         
         footer {
-            background: #1e3c72;
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
             color: white;
             text-align: center;
             padding: 2rem;
@@ -179,18 +287,10 @@
         }
         
         @media (max-width: 768px) {
-            header h1 {
-                font-size: 2rem;
-            }
-            
-            nav ul {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            nav li {
-                margin: 0.3rem 0;
-            }
+            header h1 { font-size: 2.5rem; }
+            nav ul { flex-direction: column; align-items: center; }
+            nav li { margin: 0.3rem 0; }
+            .slideshow { height: 300px; }
         }
     </style>
 </head>
@@ -198,73 +298,184 @@
     <nav>
         <ul>
             <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="rules.html">Rules</a></li>
+            <li><a href="fixture.html">Fixture</a></li>
             <li><a href="teams.html">Teams</a></li>
-            <li><a href="schedule.html">Schedule</a></li>
-            <li><a href="standings.html">Standings</a></li>
-            <li><a href="players.html">Players</a></li>
-            <li><a href="venues.html">Venues</a></li>
-            <li><a href="news.html">News</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="players.html">Top Players</a></li>
+            <li><a href="sponsors.html">Sponsors</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
         </ul>
     </nav>
     
     <header>
         <div class="trophy">🏆</div>
         <h1>WORLD CUP 2025</h1>
-        <p>The Ultimate Cricket Championship</p>
+        <p>The Ultimate Cricket Championship at Lord's</p>
     </header>
     
     <div class="container">
-        <div class="hero-section">
-            <h2>Welcome to Cricket's Biggest Stage!</h2>
-            <p>
-                The WORLD CUP 2025 brings together the finest cricket nations in a spectacular 
-                celebration of the sport. Witness history in the making as teams battle for glory, 
-                legends are born, and unforgettable moments unfold across iconic venues.
-            </p>
-            <p>
-                From February 15 to March 31, 2025, experience 45 days of non-stop cricket action 
-                featuring 12 elite teams competing in 48 thrilling matches!
+        <div class="audio-controls">
+            <h3>🎵 World Cup Atmosphere</h3>
+            <p style="color: #666; margin-bottom: 1rem;">Experience the stadium atmosphere with music and crowd chants!</p>
+            <button onclick="playAudio()">▶️ Play Stadium Audio</button>
+            <button onclick="pauseAudio()">⏸️ Pause Audio</button>
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: #888;">
+                Note: Add your own World Cup songs and commentary audio files to enhance the experience
             </p>
         </div>
         
-        <div class="stats-grid">
-            <div class="stat-card">
-                <h3>12</h3>
-                <p>Teams</p>
-            </div>
-            <div class="stat-card">
-                <h3>48</h3>
-                <p>Matches</p>
-            </div>
-            <div class="stat-card">
-                <h3>10</h3>
-                <p>Venues</p>
-            </div>
-            <div class="stat-card">
-                <h3>45</h3>
-                <p>Days</p>
+        <div class="slideshow-section">
+            <h2>🏏 Iconic World Cup Moments</h2>
+            <div class="slideshow" id="iconicMoments">
+                <div class="slide active">
+                    <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800" alt="Cricket Moment">
+                    <div class="slide-caption">India's Historic Victory - 2011</div>
+                </div>
+                <div class="slide">
+                    <img src="https://images.unsplash.com/photo-1624526267942-ab0ff8a3e972?w=800" alt="Cricket Moment">
+                    <div class="slide-caption">Australia's Dominance - 5 Time Champions</div>
+                </div>
+                <div class="slide">
+                    <img src="https://images.unsplash.com/photo-1593766787879-e8c78e09cec1?w=800" alt="Cricket Moment">
+                    <div class="slide-caption">England's Triumph - 2019</div>
+                </div>
+                <div class="slide">
+                    <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=800" alt="Cricket Moment">
+                    <div class="slide-caption">Pakistan's Glory - 1992</div>
+                </div>
+                <div class="slide">
+                    <img src="https://images.unsplash.com/photo-1512719994953-eabf50895df7?w=800" alt="Cricket Moment">
+                    <div class="slide-caption">Sri Lanka's Magic - 1996</div>
+                </div>
             </div>
         </div>
         
-        <div class="highlights">
-            <h2>🌟 Tournament Highlights</h2>
-            <ul>
-                <li>🏏 Opening Match: India vs Australia - February 15, 2025</li>
-                <li>🎯 Group Stage: 36 matches across 2 groups</li>
-                <li>⚡ Super 8 Stage: Top 8 teams battle for semi-final spots</li>
-                <li>🔥 Semi-Finals: March 27-28, 2025</li>
-                <li>🏆 Grand Final: March 31, 2025 at Mumbai Stadium</li>
-                <li>💰 Prize Pool: $10 Million USD</li>
-                <li>📺 Broadcasting in 200+ countries worldwide</li>
-            </ul>
+        <div class="video-section">
+            <h2>🎬 Captains Lifting the Trophy</h2>
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-placeholder">🏆</div>
+                    <div class="video-title">MS Dhoni - India 2011</div>
+                </div>
+                <div class="video-card">
+                    <div class="video-placeholder">🏆</div>
+                    <div class="video-title">Ricky Ponting - Australia 2007</div>
+                </div>
+                <div class="video-card">
+                    <div class="video-placeholder">🏆</div>
+                    <div class="video-title">Eoin Morgan - England 2019</div>
+                </div>
+                <div class="video-card">
+                    <div class="video-placeholder">🏆</div>
+                    <div class="video-title">Imran Khan - Pakistan 1992</div>
+                </div>
+                <div class="video-card">
+                    <div class="video-placeholder">🏆</div>
+                    <div class="video-title">Arjuna Ranatunga - Sri Lanka 1996</div>
+                </div>
+                <div class="video-card">
+                    <div class="video-placeholder">🏆</div>
+                    <div class="video-title">Clive Lloyd - West Indies 1979</div>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 1.5rem; color: #666;">
+                📹 Add your video embeds by replacing the placeholders with YouTube/Vimeo embed codes
+            </p>
+        </div>
+        
+        <div class="slideshow-section">
+            <h2>🌍 Participating Nations</h2>
+            <div class="flags-container">
+                <div class="flag-card">
+                    <div class="flag-icon">🇮🇳</div>
+                    <div class="flag-name">India</div>
+                </div>
+                <div class="flag-card">
+                    <div class="flag-icon">🇦🇺</div>
+                    <div class="flag-name">Australia</div>
+                </div>
+                <div class="flag-card">
+                    <div class="flag-icon">🇵🇰</div>
+                    <div class="flag-name">Pakistan</div>
+                </div>
+                <div class="flag-card">
+                    <div class="flag-icon">🇬🇧</div>
+                    <div class="flag-name">England</div>
+                </div>
+                <div class="flag-card">
+                    <div class="flag-icon">🇿🇦</div>
+                    <div class="flag-name">South Africa</div>
+                </div>
+                <div class="flag-card">
+                    <div class="flag-icon">🇳🇿</div>
+                    <div class="flag-name">New Zealand</div>
+                </div>
+                <div class="flag-card">
+                    <div class="flag-icon">🇧🇩</div>
+                    <div class="flag-name">Bangladesh</div>
+                </div>
+                <div class="flag-card">
+                    <div class="flag-icon">🇦🇫</div>
+                    <div class="flag-name">Afghanistan</div>
+                </div>
+                <div class="flag-card">
+                    <div class="flag-icon">🇺🇸</div>
+                    <div class="flag-name">USA</div>
+                </div>
+                <div class="flag-card">
+                    <div class="flag-icon">🇱🇰</div>
+                    <div class="flag-name">Sri Lanka</div>
+                </div>
+                <div class="flag-card">
+                    <div class="flag-icon">🇯🇲</div>
+                    <div class="flag-name">West Indies</div>
+                </div>
+                <div class="flag-card">
+                    <div class="flag-icon">🇦🇪</div>
+                    <div class="flag-name">UAE</div>
+                </div>
+            </div>
         </div>
     </div>
     
     <footer>
         <h3>WORLD CUP 2025</h3>
-        <p>© 2025 Cricket World Cup. All rights reserved.</p>
+        <p>© 2025 Cricket World Cup at Lord's. All rights reserved.</p>
         <p style="margin-top: 1rem;">🏏 May the best team win! 🏆</p>
     </footer>
+    
+    <script>
+        // Slideshow functionality
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('#iconicMoments .slide');
+        
+        function showSlides() {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slideIndex++;
+            if (slideIndex > slides.length) slideIndex = 1;
+            slides[slideIndex - 1].classList.add('active');
+            setTimeout(showSlides, 4000); // Change slide every 4 seconds
+        }
+        
+        showSlides();
+        
+        // Audio controls (placeholder - add your audio files)
+        let audio = new Audio();
+        // audio.src = 'your-world-cup-song.mp3'; // Add your audio file path
+        audio.loop = true;
+        
+        function playAudio() {
+            if (audio.src) {
+                audio.play();
+            } else {
+                alert('Please add your World Cup audio file to enable music!');
+            }
+        }
+        
+        function pauseAudio() {
+            audio.pause();
+        }
+    </script>
 </body>
 </html>
